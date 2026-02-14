@@ -803,7 +803,10 @@ impl EventLoopWaker {
                 ptr::null_mut(),
                 f64::MAX,
                 // Attempt to reduce cpu spikes of up to 90%
-                0.005, // -> winit source setting: 0.000_000_1
+                // -> disables the interval - just fires once, enough for app usage.
+                // Cuts cpu spikes on interaction from 90% to 40%, what is normal for scroll,
+                // animations, etc.
+                -1., // -> winit source setting: 0.000_000_1
                 0,
                 0,
                 wakeup_main_loop,

@@ -287,6 +287,16 @@ impl<T: 'static> EventLoop<T> {
                     warn!("TODO: forward onStop notification to application");
                 },
                 MainEvent::Destroy => {
+                    // -> Custom added to have a 'on_exit' event on android
+                    callback(
+                        event::Event::WindowEvent {
+                            window_id: window::WindowId(WindowId),
+                            event: event::WindowEvent::Destroyed,
+                        },
+                        self.window_target(),
+                    );
+                    // ------------- ./ ---------------
+
                     // XXX: maybe exit mainloop to drop things before being
                     // killed by the OS?
                     warn!("TODO: forward onDestroy notification to application");
